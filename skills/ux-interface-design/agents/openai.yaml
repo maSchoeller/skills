@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Interface Design"
+  short_description: "Accessible desktop and web UI design"
+  default_prompt: "Use $ux-interface-design to design or review an accessible desktop or web interface."

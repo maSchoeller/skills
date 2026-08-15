@@ -1,0 +1,29 @@
+{
+  "skill_name": "elkw-app-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design an ELKW-branded planning dashboard for a church service coordination tool. Keep the guidance technology-generic first, then add a short CSS token mapping for the web version.",
+      "expected_output": "Uses Sarabun, ELKW violet, calm light surfaces, restrained cards, moderate radius, and a neutral-first token model with a small web mapping.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Create UI guidance for a multi-step volunteer registration workflow in an ELKW internal desktop application built with WPF. Keep the same visual language you would use on the web.",
+      "expected_output": "Preserves the ELKW visual system, stays calm and spacious, and provides WPF/XAML-oriented guidance without inventing a separate desktop-only style.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Review this church administration UI concept: dark gradient header, glass cards, strong shadows, and a generic sans-serif font. Explain what should change to make it ELKW-compliant.",
+      "expected_output": "Rejects flashy SaaS tropes, restores Sarabun, uses the ELKW violet palette in a restrained way, and recommends calmer cards, surfaces, and spacing.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Entwirf eine ELKW-konforme Planungsoberflaeche fuer einen Gottesdienstplaner mit Filterleiste, Tabelle und ruhiger Terminansicht. Gib zuerst technologie-neutrale Regeln und danach kurze Hinweise fuer WPF und Web.",
+      "expected_output": "Triggers on the German prompt, keeps the answer ELKW-aligned, and provides one shared design system with both web and WPF mapping hints for planner patterns.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal UI Brand"
+  short_description: "Build a consistent personal UI brand"
+  default_prompt: "Use $personal-ui-brand to define my personal UI brand system."
