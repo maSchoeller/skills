@@ -1,0 +1,8 @@
+<!-- Stil „klassisch“ (Standard): eckig, Strukturflächen grau. Nach Elkw.Base.xaml und Elkw.Controls.xaml mergen. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <CornerRadius x:Key="ElkwRadius">0</CornerRadius>
+  <CornerRadius x:Key="ElkwRadiusButton">0</CornerRadius>
+  <CornerRadius x:Key="ElkwRadiusInput">0</CornerRadius>
+  <!-- Variante „gemeinde“: dieselbe Datei mit 12 / 6 / 8 -->
+</ResourceDictionary>

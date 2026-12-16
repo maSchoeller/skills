@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de" class="elkw elkw-print" data-farbwelt="12">
+<head>
+<meta charset="utf-8">
+<title>Plakat A3 / Aushang A4 quer</title>
+<link rel="stylesheet" href="../elkw-fonts.css">
+<link rel="stylesheet" href="../elkw-tokens.css">
+<link rel="stylesheet" href="../elkw-print.css">
+<style>
+/* Plakat A3 hoch (297 × 420 mm) und Aushang A4 quer (297 × 210 mm).
+   Chrome übernimmt beim PDF-Export nur EIN Seitenformat pro Datei:
+   Format wählen = passende @page-Zeile aktiv lassen UND nur das zugehörige Blatt behalten.
+   Diese Datei ist auf A3 eingestellt; die A4-quer-Fassung steht als zweites Blatt darunter. */
+@page { size: 297mm 420mm; margin: 0; }      /* A3 hoch */
+/* @page { size: 297mm 210mm; margin: 0; } */ /* A4 quer – dann .sheet.a3 löschen */
+.sheet.a3  { width: 297mm; height: 420mm; }
+.sheet.a4q { width: 297mm; height: 210mm; }
+@media print { .sheet.a4q { display: none; } } /* beim Umstellen auf A4 quer: .a3 statt .a4q ausblenden */
+
+/* ---------- A3 hoch ---------- */
+.a3 .photo   { position: absolute; left: 0; top: 0; width: 297mm; height: 230mm; }
+.a3 .block   { position: absolute; left: 0; top: 230mm; width: 190mm; height: 110mm; padding: 16mm 14mm; }
+.a3 .date    { position: absolute; left: 204mm; top: 238mm; transform: scale(1.6); transform-origin: top left; }
+.a3 .kicker  { font-size: 16pt; }
+.a3 h1       { font-size: 46pt; line-height: 1.05; margin-top: 3mm; color: inherit; }
+.a3 .details { position: absolute; left: 14mm; right: 110mm; top: 352mm; font-size: 13pt; line-height: 1.45; font-weight: 300; }
+.a3 .details strong { font-weight: 600; }
+.a3 .mark    { position: absolute; right: 16mm; bottom: 16mm; width: 30mm; }     /* Schutzzone 15 mm */
+.a3 .local   { position: absolute; right: 56mm; bottom: 18mm; text-align: right; font-size: 11pt; line-height: 1.25; }
+.a3 .local b { display: block; font-size: 15pt; font-weight: 600; }
+
+/* ---------- A4 quer ---------- */
+.a4q .photo  { position: absolute; left: 0; top: 0; width: 140mm; height: 210mm; }
+.a4q .date   { position: absolute; left: 128mm; top: 18mm; transform: scale(1.2); transform-origin: top left; }
+.a4q .text   { position: absolute; left: 166mm; right: 14mm; top: 20mm; }
+.a4q h1      { font-size: 30pt; line-height: 1.08; margin-top: 2mm; }
+.a4q .details { margin-top: 8mm; font-size: 11pt; line-height: 1.5; font-weight: 300; }
+.a4q .details strong { font-weight: 600; }
+.a4q .bar    { left: 140mm; bottom: 0; width: 6mm; height: 70mm; background: var(--p-schmuck); }
+.a4q .mark   { position: absolute; right: 14mm; bottom: 14mm; width: 20mm; }
+.a4q .local  { position: absolute; right: 42mm; bottom: 15mm; text-align: right; font-size: 9pt; line-height: 1.25; }
+.a4q .local b { display: block; font-size: 12pt; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="sheet a3">
+  <div class="photo">Foto (randlos, ohne Filter)</div>
+  <div class="block bg-primary">
+    <p class="kicker">Dachzeile · Anlass</p>
+    <h1>Titel der Veranstaltung</h1>
+  </div>
+  <div class="date dateblock">
+    <div class="top"><div class="wd">Sa</div><div class="day">01</div><div class="mon">Monat</div></div>
+    <div class="bottom">20<br>27</div>
+  </div>
+  <div class="details"><strong>Uhrzeit</strong> · Ort<br>Mitwirkende<br>Leitung<br>Eintritt · Vorverkauf</div>
+  <div class="local"><span class="light">Absender Zeile eins</span><b>Zeile zwei</b></div>
+  <img class="mark" src="../logo/elkw-bildmarke.svg" alt="Evangelische Landeskirche in Württemberg">
+</section>
+
+<section class="sheet a4q">
+  <div class="photo">Foto</div>
+  <span class="bar"></span>
+  <div class="date dateblock">
+    <div class="top"><div class="wd">Sa</div><div class="day">01</div><div class="mon">Monat</div></div>
+    <div class="bottom">20<br>27</div>
+  </div>
+  <div class="text">
+    <p class="kicker">Dachzeile · Anlass</p>
+    <h1>Titel der Veranstaltung</h1>
+    <p class="details"><strong>Uhrzeit</strong> · Ort<br>Mitwirkende<br>Leitung<br>Eintritt</p>
+  </div>
+  <div class="local"><span class="light">Absender Zeile eins</span><b>Zeile zwei</b></div>
+  <img class="mark" src="../logo/elkw-bildmarke.svg" alt="Evangelische Landeskirche in Württemberg">
+</section>
+
+</body>
+</html>

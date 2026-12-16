@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de" class="elkw" data-farbwelt="01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELKW Komponenten</title>
+<link rel="stylesheet" href="elkw-fonts.css">
+<link rel="stylesheet" href="elkw-tokens.css">
+<link rel="stylesheet" href="elkw-components.css">
+<link rel="stylesheet" href="elkw-nahbar.css">
+<style>
+/* Nur für diese Galerie (kein Baustein) */
+.g-section { padding: 3rem 0; border-top: 1px solid var(--elkw-border); }
+.g-section > .elkw-container > h2 { margin-top: 0; }
+.g-note { font-size: var(--elkw-fs-small); margin: 0 0 1.5rem; max-width: 75ch; }
+.g-row { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-start; }
+.g-ctrl { position: sticky; top: 0; z-index: 50; background: var(--elkw-neutral-10); border-bottom: 1px solid var(--elkw-border); }
+.g-ctrl .elkw-container { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; padding-top: 0.4rem; padding-bottom: 0.4rem; font-size: 0.8rem; }
+.g-ctrl select { width: auto; height: 32px; }
+.g-swatch { width: 7.5rem; font-size: var(--elkw-fs-small); line-height: 1.3; }
+.g-swatch div { height: 3.5rem; margin-bottom: 0.3rem; border: 1px solid var(--elkw-light); }
+.g-frame { border: 1px solid var(--elkw-border); }
+.g-toc { columns: 3 14rem; margin: 0; padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+<a class="elkw-skiplink" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="g-ctrl" aria-label="Galerie-Steuerung">
+  <div class="elkw-container">
+    <strong>Galerie-Steuerung</strong>
+    <label>Farbwelt
+      <select id="g-farbwelt">
+        <option value="01" selected>01 Dunkelblau (Standard)</option><option value="02">02 Taubenblau</option><option value="03">03 Hellblau</option>
+        <option value="04">04 Graublau</option><option value="05">05 Pastellviolett</option><option value="06">06 Gelbgrün</option>
+        <option value="07">07 Hellgrün</option><option value="08">08 Dunkelgrün</option><option value="09">09 Blaugrün</option>
+        <option value="10">10 Türkis</option><option value="11">11 Gelb</option><option value="12">12 Orange</option>
+        <option value="13">13 Apricot</option><option value="14">14 Rot</option><option value="15">15 Dunkelrot</option>
+        <option value="violett">Violett (Hausfarbe)</option>
+      </select>
+    </label>
+    <label>Stil <select id="g-stil"><option value="">klassisch</option><option value="gemeinde">klassisch, Gemeinde-Ecken</option><option value="nahbar">nahbar</option></select></label>
+    <label>Dichte <select id="g-dichte"><option value="">Lesen (Website)</option><option value="arbeiten">Arbeiten (Anwendung)</option></select></label>
+    <a href="app-components.html">→ App-Komponenten</a>
+  </div>
+</div>
+
+<!-- KOMPONENTE: Kopf (Absenderzeile weiß + Navigationsleiste in der Trägerfarbe) -->
+<div class="elkw-brandbar">
+  <div class="elkw-container elkw-brandbar__inner">
+    <a class="elkw-brandbar__logo" href="#"><img src="logo/elkw-bild-wort-marke.svg" alt="Evangelische Landeskirche in Württemberg"></a>
+    <nav class="elkw-meta" aria-label="Metanavigation"><ul><li><a href="#">Servicelink</a></li><li><a href="#">Servicelink</a></li><li><a href="#">Suche</a></li></ul></nav>
+    <button class="elkw-burger" aria-expanded="false" aria-controls="g-nav"><span></span><span></span><span></span><span class="sr-only">Menü</span></button>
+  </div>
+</div>
+<header class="elkw-header">
+  <div class="elkw-container elkw-header__inner">
+    <nav class="elkw-nav" id="g-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#" aria-current="page">Bereich A</a>
+          <ul class="elkw-submenu"><li><a href="#">Unterseite 1</a></li><li><a href="#">Unterseite 2</a></li><li><a href="#">Unterseite 3</a></li></ul>
+        </li>
+        <li><a href="#">Bereich B</a></li><li><a href="#">Bereich C</a></li><li><a href="#">Bereich D</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <section class="elkw-band--intro elkw-bg-4">
+    <div class="elkw-container">
+      <p class="elkw-band__title"><strong>Ein Leitsatz in einer oder zwei Zeilen steht im Einleitungsband.</strong></p>
+      <p>Ein ergänzender Satz in normaler Schrift.</p>
+    </div>
+  </section>
+
+  <section class="g-section" style="border-top:0">
+    <div class="elkw-container">
+      <h1>ELKW-Komponenten</h1>
+      <p class="g-note">Bausteine mit neutralem Platzhaltertext. Beschreibung in <code>references/components.md</code>. Oben: weiße Absenderzeile mit offiziellem Logo, darunter die Navigationsleiste in der Trägerfarbe der Farbwelt (Untermenü bei „Bereich A“), dann das Einleitungsband.</p>
+      <ol class="g-toc">
+        <li><a href="#farbwelt">Farbwelt</a></li><li><a href="#typo">Typografie</a></li><li><a href="#buttons">Buttons und Links</a></li>
+        <li><a href="#wortmarke">Logo und Wortmarke</a></li><li><a href="#flaechen">Flächen und Bänder</a></li><li><a href="#kacheln">Bildkacheln</a></li>
+        <li><a href="#cards">Cards</a></li><li><a href="#boxen">Infobox, Panel, Linkliste</a></li><li><a href="#termine">Terminliste</a></li>
+        <li><a href="#reiter">Reiter</a></li><li><a href="#nahbar">Begrüßung, Wort, Personen</a></li><li><a href="#aufklapp">Aufklapp</a></li><li><a href="#dialog">Dialog</a></li>
+        <li><a href="#formular">Formular</a></li><li><a href="#tabelle">Tabelle</a></li><li><a href="#layouts">Layout-Muster</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="g-section" id="farbwelt">
+    <div class="elkw-container">
+      <h2>Farbwelt</h2>
+      <p class="g-note">Eine Farbe plus neutrales Grau. Kräftige Farben tragen Navigationsleiste, Fuß und Buttons selbst; bei hellen übernimmt Dunkelgrau, die Farbe färbt Band und Akzente. Strukturflächen bleiben in jeder Farbwelt grau.</p>
+      <div class="g-row">
+        <div class="g-swatch"><div style="background:var(--elkw-primary)"></div>primary<br>Leiste, Fuß</div>
+        <div class="g-swatch"><div style="background:var(--elkw-action)"></div>action<br>Buttons, Links</div>
+        <div class="g-swatch"><div style="background:var(--elkw-akzent)"></div>akzent<br>Datum, Balken</div>
+        <div class="g-swatch"><div style="background:var(--elkw-contrast)"></div>contrast<br>Band</div>
+        <div class="g-swatch"><div style="background:var(--elkw-akzent-20)"></div>akzent 20</div>
+        <div class="g-swatch"><div style="background:var(--elkw-akzent-10)"></div>akzent 10</div>
+        <div class="g-swatch"><div style="background:var(--elkw-light)"></div>light<br>Panels (grau)</div>
+        <div class="g-swatch"><div style="background:var(--elkw-neutral-10)"></div>neutral 10</div>
+        <div class="g-swatch"><div style="background:var(--elkw-dark)"></div>dark<br>Dunkelgrau</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="typo">
+    <div class="elkw-container elkw-measure">
+      <h2>Typografie</h2>
+      <h1>Überschrift 1</h1><h2>Überschrift 2</h2><h3>Überschrift 3</h3><h4>Überschrift 4</h4>
+      <p>Fließtext in Sarabun Regular, schwarz, linksbündig mit Silbentrennung. Hervorhebungen in <strong>Bold</strong>.</p>
+      <p class="small">Kleiner Text für Hinweise und Beschriftungen.</p>
+    </div>
+  </section>
+
+  <section class="g-section" id="buttons">
+    <div class="elkw-container">
+      <h2>Buttons und Links</h2>
+      <div class="elkw-actions">
+        <a class="elkw-btn" href="#">Standard</a>
+        <a class="elkw-btn elkw-btn--outline" href="#">Outline</a>
+        <a class="elkw-btn elkw-btn--contrast" href="#">Kontrast</a>
+        <a class="elkw-btn elkw-btn--light" href="#">Hell</a>
+        <button class="elkw-btn elkw-btn--noarrow">Aktion ohne Pfeil</button>
+        <button class="elkw-btn elkw-btn--text elkw-btn--noarrow">Textaktion</button>
+        <button class="elkw-btn" disabled>Deaktiviert</button>
+      </div>
+      <p>Ein <a class="elkw-link" href="#">Link im Fließtext</a> hat eine 1-px-Linie, beim Darüberfahren gestrichelt.</p>
+      <div class="elkw-bg-1" style="padding:1.5rem"><a class="elkw-btn elkw-btn--on-same" href="#">Button auf eigener Farbfläche</a></div>
+    </div>
+  </section>
+
+  <section class="g-section" id="wortmarke">
+    <div class="elkw-container">
+      <h2>Logo und Wortmarke</h2>
+      <p class="g-note">Das offizielle Logo steht auf Weiß (Absenderzeile). Eigener Absendername: offizielle Bild-Marke + zwei Zeilen in den Proportionen der Bild-Wort-Marke. Graue Bild-Marke nur, wenn ausdrücklich ohne Violett gewünscht – und nur auf Weiß.</p>
+      <div class="g-row" style="align-items:center">
+        <img src="logo/elkw-bild-wort-marke.svg" alt="Evangelische Landeskirche in Württemberg" style="height:60px">
+        <a class="elkw-wordmark" href="#"><img src="logo/elkw-bildmarke.svg" alt=""><span><span class="l1">Name Zeile eins</span><span class="l2">Name Zeile zwei</span></span></a>
+        <a class="elkw-wordmark" href="#"><img src="logo/elkw-bildmarke-grau.svg" alt=""><span><span class="l1">Name Zeile eins</span><span class="l2">Name Zeile zwei</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="flaechen">
+    <div class="elkw-container"><h2>Flächen und Bänder</h2><p class="g-note">bg-1 Trägerfarbe, bg-2 Grau (Struktur), bg-3 Dunkelgrau, bg-4 Band in der Farbwelt. Abschnitte ohne Fläche: <code>.elkw-section</code>.</p></div>
+    <div class="elkw-band elkw-bg-4"><div class="elkw-container elkw-measure"><h3 class="elkw-band__title" style="margin-top:0">Band in der Farbwelt</h3><p>Text im Band, höchstens 75 Zeichen breit.</p></div></div>
+    <div class="elkw-container" style="margin-top:1.5rem">
+      <div class="elkw-grid-4" style="--elkw-gap-tiles:8px">
+        <div class="elkw-bg-1" style="padding:1rem">bg-1 primary</div>
+        <div class="elkw-bg-2" style="padding:1rem">bg-2 light</div>
+        <div class="elkw-bg-3" style="padding:1rem">bg-3 dark</div>
+        <div class="elkw-bg-4" style="padding:1rem">bg-4 contrast</div>
+      </div>
+      <h2 class="elkw-section-title" style="margin-top:3rem">Abschnittsüberschrift</h2>
+    </div>
+  </section>
+
+  <section class="g-section" id="kacheln">
+    <div class="elkw-container">
+      <h2>Bildkacheln</h2>
+      <div class="elkw-grid-4">
+        <a class="elkw-tile" href="#"><div class="elkw-photo">Foto</div><div class="elkw-tile__label">Einstieg eins</div></a>
+        <a class="elkw-tile" href="#"><div class="elkw-photo">Foto</div><div class="elkw-tile__label">Einstieg zwei</div></a>
+        <a class="elkw-tile" href="#"><div class="elkw-photo">Foto</div><div class="elkw-tile__label">Einstieg drei</div></a>
+        <a class="elkw-tile" href="#"><div class="elkw-photo">Foto</div><div class="elkw-tile__label">Einstieg vier</div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="cards">
+    <div class="elkw-container">
+      <h2>Cards</h2>
+      <div class="elkw-grid-3">
+        <article class="elkw-card"><div class="elkw-photo">Foto 3:2</div><div class="elkw-card__body"><h3 class="elkw-card__title">Titel der Card</h3><p>Kurzer beschreibender Text.</p></div><div class="elkw-card__footer"><a class="elkw-btn" href="#">Weiterlesen</a></div></article>
+        <article class="elkw-card"><div class="elkw-card__body"><h3 class="elkw-card__title">Card ohne Bild</h3><p>Für Listen und Ergebnisse.</p></div><div class="elkw-card__footer"><a class="elkw-btn" href="#">Öffnen</a></div></article>
+        <article class="elkw-card"><div class="elkw-card__body"><p class="elkw-kicker">Dachzeile</p><h3 class="elkw-card__title">Card mit Dachzeile</h3><p>Die Dachzeile ordnet ein.</p></div><div class="elkw-card__footer"><a class="elkw-btn elkw-btn--outline" href="#">Details</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="boxen">
+    <div class="elkw-container elkw-grid-main">
+      <div class="elkw-infobox"><h3 class="elkw-infobox__title">Infobox</h3><p>Weiß mit 1 px Rahmen in primary.</p><a class="elkw-btn" href="#">Aktion</a></div>
+      <aside class="elkw-panel">
+        <h4 class="elkw-panel__title">Panel</h4>
+        <ul class="elkw-linklist"><li><a class="elkw-btn elkw-btn--contrast" href="#">Eintrag mit Kontrastfläche</a></li><li><a class="elkw-btn elkw-btn--light" href="#">Verweis</a></li></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="g-section" id="termine">
+    <div class="elkw-container elkw-measure">
+      <h2>Terminliste</h2>
+      <ul class="elkw-eventlist">
+        <li><div class="elkw-dateblock elkw-dateblock--small"><div class="elkw-dateblock__top"><div class="wd">Do</div><div class="day">05</div><div class="mon">Monat</div></div><div class="elkw-dateblock__bottom">2027</div></div>
+          <div class="elkw-eventlist__body"><h3>Titel des Termins</h3><p class="small" style="margin:0">Uhrzeit · Ort</p><p style="margin:0.25rem 0 0">Kurze Beschreibung.</p></div></li>
+        <li><div class="elkw-dateblock elkw-dateblock--small"><div class="elkw-dateblock__top"><div class="wd">Do</div><div class="day">12</div><div class="mon">Monat</div></div><div class="elkw-dateblock__bottom">2027</div></div>
+          <div class="elkw-eventlist__body"><h3>Titel des Termins</h3><p class="small" style="margin:0">Uhrzeit · Ort</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="g-section elkw-ground" id="nahbar">
+    <div class="elkw-container">
+      <h2>Begrüßung, Wort, Personen, Segmente</h2>
+      <p class="g-note">In beiden Stilen nutzbar; im Stil „nahbar“ auf warmem Grundton mit weißen Flächen.</p>
+      <div class="elkw-hello"><div><p class="elkw-kicker">Wochentag, Datum</p><h1>Guten Morgen, <strong>Vorname</strong></h1><p>Ein Satz, der zusammenfasst, was heute wichtig ist.</p></div><div class="elkw-actions"><button class="elkw-btn elkw-btn--outline elkw-btn--noarrow">Nebenaktion</button><button class="elkw-btn elkw-btn--noarrow">Hauptaktion</button></div></div>
+      <ul class="elkw-segments" aria-label="Filter"><li><button aria-pressed="true">Alle</button></li><li><button aria-pressed="false">Auswahl eins</button></li><li><button aria-pressed="false">Auswahl zwei</button></li></ul>
+      <div class="elkw-grid-wide">
+        <section class="elkw-surface"><h3>Fläche mit Personenliste</h3>
+          <ul class="elkw-people"><li><span class="elkw-avatar" aria-hidden="true">VN</span><div class="elkw-people__who"><strong>Vorname Nachname</strong><span>Kurzer Zusatz</span></div><button class="elkw-btn elkw-btn--text elkw-btn--noarrow">Ansehen</button></li>
+          <li><span class="elkw-avatar" aria-hidden="true">VN</span><div class="elkw-people__who"><strong>Vorname Nachname</strong><span>Kurzer Zusatz</span></div><button class="elkw-btn elkw-btn--text elkw-btn--noarrow">Ansehen</button></li></ul></section>
+        <figure class="elkw-word"><p class="elkw-kicker" style="color:inherit;margin-bottom:0.4rem">Wort für heute</p><blockquote>Ein kurzer Vers oder Leitsatz in Light.</blockquote><figcaption>Quelle</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="reiter">
+    <div class="elkw-container">
+      <h2>Reiter</h2>
+      <ul class="elkw-tabs" role="tablist"><li><button role="tab" id="g-t1" aria-controls="g-p1" aria-selected="true">Ansicht eins</button></li><li><button role="tab" id="g-t2" aria-controls="g-p2" aria-selected="false">Ansicht zwei</button></li></ul>
+      <div class="g-frame" id="g-p1" role="tabpanel" aria-labelledby="g-t1" style="padding:1.5rem;border-top:0">Inhalt der Ansicht eins (Pfeiltasten wechseln den Reiter).</div>
+      <div class="g-frame" id="g-p2" role="tabpanel" aria-labelledby="g-t2" style="padding:1.5rem;border-top:0" hidden>Inhalt der Ansicht zwei.</div>
+    </div>
+  </section>
+
+  <section class="g-section" id="aufklapp">
+    <div class="elkw-container elkw-measure">
+      <h2>Aufklapp</h2>
+      <div class="elkw-accordion">
+        <details open><summary>Erster Eintrag</summary><div class="elkw-accordion__content">Inhalt des Eintrags.</div></details>
+        <details><summary>Zweiter Eintrag</summary><div class="elkw-accordion__content">Weiterer Inhalt.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="dialog">
+    <div class="elkw-container">
+      <h2>Dialog</h2>
+      <div class="elkw-actions">
+        <button class="elkw-btn elkw-btn--noarrow" data-open="g-dlg-bottom">Dialog unten öffnen</button>
+        <button class="elkw-btn elkw-btn--noarrow" data-open="g-dlg-center">Dialog mittig öffnen</button>
+      </div>
+      <dialog class="elkw-dialog elkw-dialog--bottom" id="g-dlg-bottom" aria-labelledby="g-b-t">
+        <span class="elkw-dialog__title" id="g-b-t">Titel des Dialogs</span><p>Erklärender Text.</p>
+        <div class="elkw-dialog__actions"><button class="elkw-btn" data-close>Bestätigen</button><button class="elkw-btn elkw-btn--outline" data-close>Ablehnen</button></div>
+      </dialog>
+      <dialog class="elkw-dialog elkw-dialog--center" id="g-dlg-center" aria-labelledby="g-c-t">
+        <span class="elkw-dialog__title" id="g-c-t">Eintrag löschen?</span><p>Diese Aktion kann nicht rückgängig gemacht werden.</p>
+        <div class="elkw-dialog__actions"><button class="elkw-btn elkw-btn--outline elkw-btn--noarrow" data-close>Abbrechen</button><button class="elkw-btn elkw-btn--noarrow" data-close>Löschen</button></div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="g-section" id="formular">
+    <div class="elkw-container">
+      <h2>Formular</h2>
+      <form class="elkw-panel" onsubmit="return false" style="padding-top:24px">
+        <div class="elkw-form-grid">
+          <div class="elkw-field"><label for="g-f1">Textfeld</label><input id="g-f1" type="text" placeholder="Eingabe"></div>
+          <div class="elkw-field"><label for="g-f2">Datum</label><input id="g-f2" type="date"></div>
+          <div class="elkw-field"><label for="g-f3">Auswahl</label><select id="g-f3"><option>Option eins</option><option>Option zwei</option></select></div>
+          <div class="elkw-field"><label for="g-f4">Mit Fehler</label><input id="g-f4" type="text" aria-invalid="true" value="ungültig"><span class="elkw-hint">Fehler: Bitte prüfen.</span></div>
+        </div>
+        <div class="elkw-field" style="margin-top:1rem"><label for="g-f5">Mehrzeilig</label><textarea id="g-f5"></textarea></div>
+        <p><label><input type="checkbox" checked> Einverstanden</label></p>
+        <div class="elkw-actions" style="justify-content:flex-end"><button class="elkw-btn elkw-btn--light elkw-btn--noarrow" type="reset">Zurücksetzen</button><button class="elkw-btn" type="submit">Absenden</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="g-section" id="tabelle">
+    <div class="elkw-container">
+      <h2>Tabelle</h2>
+      <div class="elkw-table-wrap">
+        <table class="elkw-table elkw-table--stack elkw-table--select">
+          <thead><tr><th>Spalte A</th><th>Spalte B</th><th>Spalte C</th><th>Spalte D</th></tr></thead>
+          <tbody>
+            <tr aria-selected="true"><td>Wert A1</td><td>Wert B1</td><td>Wert C1</td><td>Wert D1</td></tr>
+            <tr><td>Wert A2</td><td>Wert B2</td><td><strong>offen</strong></td><td>Wert D2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" id="layouts">
+    <div class="elkw-container">
+      <h2>Layout-Muster Seite</h2>
+      <p class="g-note">Absenderzeile → Navigationsleiste → (Band) → Raster → Fuß. Muster für Anwendungen: <a class="elkw-link" href="app-components.html#muster">App-Komponenten</a>.</p>
+      <div class="g-frame">
+        <div class="elkw-band--intro elkw-bg-4"><p style="margin:0">Einleitungsband (optional)</p></div>
+        <div style="padding:1.5rem">
+          <div class="elkw-grid-main">
+            <div class="elkw-stack"><div class="elkw-photo" style="height:8rem">Hauptspalte 2/3</div><div class="elkw-grid-2"><div class="elkw-photo" style="height:5rem">Card</div><div class="elkw-photo" style="height:5rem">Card</div></div></div>
+            <div class="elkw-panel"><h4 class="elkw-panel__title">Seitenspalte 1/3</h4><p class="small">Panel, Infobox, Linkliste</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="elkw-footer">
+  <div class="elkw-footer__main"><div class="elkw-container elkw-grid-3"><p><strong>Absender</strong><br>Straße 1<br>PLZ Ort</p><p>Telefon<br><a href="#">E-Mail-Adresse</a></p><p>Weitere Angabe</p></div></div>
+  <div class="elkw-footer__legal"><div class="elkw-container"><ul><li><a href="#">Impressum</a></li><li><a href="#">Datenschutz</a></li></ul></div></div>
+</footer>
+
+<script src="elkw-behaviors.js"></script>
+<script>
+/* Galerie-Steuerung (kein Baustein) */
+function g(id, attr) { document.getElementById(id).addEventListener('change', function (e) { if (e.target.value) document.documentElement.setAttribute(attr, e.target.value); else document.documentElement.removeAttribute(attr); }); }
+g('g-farbwelt', 'data-farbwelt'); g('g-stil', 'data-stil'); g('g-dichte', 'data-dichte');
+</script>
+</body>
+</html>

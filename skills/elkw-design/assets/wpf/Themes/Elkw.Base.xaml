@@ -1,0 +1,388 @@
+<!-- ELKW Basis: Konstanten, Pinsel, Text-, Button- und Flächenstile (unabhängig von der Farbwelt).
+     Grundlage: references/wpf.md des Skills elkw-design, erweitert um die Dichte „Arbeiten“ (apps.md):
+     16 px Schrift, 36 px Felder, Button-Innenabstand 0,3rem 1rem, Überschriften 24/20/18 px. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- Sarabun als Ressource eingebettet: Fonts/Sarabun-*.ttf, Build Action "Resource" -->
+  <FontFamily x:Key="ElkwFont">pack://application:,,,/Fonts/#Sarabun</FontFamily>
+
+  <!-- Dichte „Arbeiten“ -->
+  <sys:Double x:Key="ElkwFontSize">16</sys:Double>
+  <sys:Double x:Key="ElkwFontSizeSmall">13</sys:Double>
+  <sys:Double x:Key="ElkwFontSizeH1">24</sys:Double>
+  <sys:Double x:Key="ElkwFontSizeH2">20</sys:Double>
+  <sys:Double x:Key="ElkwFontSizeH3">18</sys:Double>
+  <sys:Double x:Key="ElkwControlHeight">36</sys:Double>
+  <Thickness x:Key="ElkwButtonPadding">16,5,16,5</Thickness>
+  <Thickness x:Key="ElkwInputPadding">16,0,16,0</Thickness>
+  <Thickness x:Key="ElkwCellPadding">10,6,10,6</Thickness>
+
+  <!-- Feste Farben (elkw-tokens.css) -->
+  <Color x:Key="ElkwTextColor">#000000</Color>
+  <Color x:Key="ElkwWhiteColor">#FFFFFF</Color>
+  <Color x:Key="ElkwBorderColor">#868686</Color>
+  <Color x:Key="ElkwTableBorderColor">#CCCCCC</Color>
+  <Color x:Key="ElkwTableHeadColor">#EEEEEE</Color>
+  <Color x:Key="ElkwDialogColor">#D8D8D8</Color>
+  <Color x:Key="ElkwOverlayColor">#B3C8C8C8</Color>        <!-- rgba(200,200,200,.7) -->
+  <Color x:Key="ElkwErrorColor">#FF0000</Color>            <!-- nur Rahmen fehlerhafter Felder -->
+  <Color x:Key="ElkwErrorFillColor">#1AFF0000</Color>      <!-- rgba(255,0,0,.1) Fehlerfläche -->
+  <Color x:Key="ElkwFocusColor">#000000</Color>
+  <Color x:Key="ElkwFocusOnColorColor">#FFFF00</Color>
+
+  <SolidColorBrush x:Key="ElkwPrimaryBrush"    Color="{DynamicResource ElkwPrimaryColor}"/>
+  <SolidColorBrush x:Key="ElkwActionBrush"     Color="{DynamicResource ElkwActionColor}"/>
+  <SolidColorBrush x:Key="ElkwAkzentBrush"     Color="{DynamicResource ElkwAkzentColor}"/>
+  <SolidColorBrush x:Key="ElkwAkzent10Brush"   Color="{DynamicResource ElkwAkzent10Color}"/>
+  <SolidColorBrush x:Key="ElkwContrastBrush"   Color="{DynamicResource ElkwContrastColor}"/>
+  <SolidColorBrush x:Key="ElkwOnPrimaryBrush"  Color="{DynamicResource ElkwOnPrimaryColor}"/>
+  <SolidColorBrush x:Key="ElkwOnActionBrush"   Color="{DynamicResource ElkwOnActionColor}"/>
+  <SolidColorBrush x:Key="ElkwOnAkzentBrush"   Color="{DynamicResource ElkwOnAkzentColor}"/>
+  <SolidColorBrush x:Key="ElkwOnContrastBrush" Color="{DynamicResource ElkwOnContrastColor}"/>
+  <SolidColorBrush x:Key="ElkwLightBrush"      Color="{DynamicResource ElkwLightColor}"/>
+  <SolidColorBrush x:Key="ElkwNeutral10Brush"  Color="{DynamicResource ElkwNeutral10Color}"/>
+  <SolidColorBrush x:Key="ElkwNeutral40Brush"  Color="{DynamicResource ElkwNeutral40Color}"/>
+  <SolidColorBrush x:Key="ElkwNeutral60Brush"  Color="{DynamicResource ElkwNeutral60Color}"/>
+  <SolidColorBrush x:Key="ElkwDarkBrush"       Color="{DynamicResource ElkwDarkColor}"/>
+  <SolidColorBrush x:Key="ElkwStatusFehlerBrush"  Color="{DynamicResource ElkwStatusFehlerColor}"/>
+  <SolidColorBrush x:Key="ElkwStatusWarnungBrush" Color="{DynamicResource ElkwStatusWarnungColor}"/>
+  <SolidColorBrush x:Key="ElkwStatusErfolgBrush"  Color="{DynamicResource ElkwStatusErfolgColor}"/>
+  <SolidColorBrush x:Key="ElkwTextBrush"        Color="{StaticResource ElkwTextColor}"/>
+  <SolidColorBrush x:Key="ElkwWhiteBrush"       Color="{StaticResource ElkwWhiteColor}"/>
+  <SolidColorBrush x:Key="ElkwBorderBrush"      Color="{StaticResource ElkwBorderColor}"/>
+  <SolidColorBrush x:Key="ElkwTableBorderBrush" Color="{StaticResource ElkwTableBorderColor}"/>
+  <SolidColorBrush x:Key="ElkwTableHeadBrush"   Color="{StaticResource ElkwTableHeadColor}"/>
+  <SolidColorBrush x:Key="ElkwDialogBrush"      Color="{StaticResource ElkwDialogColor}"/>
+  <SolidColorBrush x:Key="ElkwOverlayBrush"     Color="{StaticResource ElkwOverlayColor}"/>
+  <SolidColorBrush x:Key="ElkwErrorBrush"       Color="{StaticResource ElkwErrorColor}"/>
+  <SolidColorBrush x:Key="ElkwErrorFillBrush"   Color="{StaticResource ElkwErrorFillColor}"/>
+
+  <!-- Stil-Rollen: klassisch belegt; Elkw.Stil.Nahbar.xaml überschreibt sie (nach Base mergen) -->
+  <SolidColorBrush x:Key="ElkwGroundBrush"      Color="#FFFFFF"/>                                   <!-- Arbeitsbereich-Hintergrund -->
+  <SolidColorBrush x:Key="ElkwPanelBrush"       Color="{DynamicResource ElkwLightColor}"/>           <!-- Panel, Werkzeugleiste, Kennzahl -->
+  <SolidColorBrush x:Key="ElkwCardBorderBrush"  Color="{StaticResource ElkwBorderColor}"/>           <!-- Card-, Meldungs-Kante -->
+  <SolidColorBrush x:Key="ElkwStatBrush"        Color="{StaticResource ElkwTextColor}"/>
+  <SolidColorBrush x:Key="ElkwAccordionBorderBrush" Color="{StaticResource ElkwTextColor}"/>     <!-- Aufklapp-Rahmen (gemessen schwarz) -->             <!-- Kennzahl-Ziffer -->
+  <FontWeight x:Key="ElkwH1Weight">Bold</FontWeight>
+  <!-- Tabellenlinien: klassisch Gitter; nahbar nur waagerecht -->
+  <DataGridGridLinesVisibility x:Key="ElkwGridLines">All</DataGridGridLinesVisibility>
+  <Thickness x:Key="ElkwTableOuterBorder">1,1,0,0</Thickness>
+  <Thickness x:Key="ElkwTableHeadBorder">0,0,1,1</Thickness>
+  <FontWeight x:Key="ElkwStatWeight">Bold</FontWeight>
+
+  <!-- Pfeil im Button (Pfad aus -elkw-arrow) und kleine Funktionszeichen -->
+  <Geometry x:Key="ElkwArrowGeometry">M1 7h11.2L8.3 3.1 9.7 1.7 16 8l-6.3 6.3-1.4-1.4L12.2 9H1z</Geometry>
+  <Geometry x:Key="ElkwChevronDownGeometry">M0,0 L5,5 L10,0</Geometry>
+  <Geometry x:Key="ElkwCheckGeometry">M2,7 L6,11 L14,2</Geometry>
+
+  <!-- ===== Tastaturfokus wie Original: 2 px schwarz, 4 px Abstand; auf farbigen Flächen gelb ===== -->
+  <Style x:Key="ElkwFocus">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="-4" Stroke="{StaticResource ElkwTextBrush}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="ElkwFocusOnColor">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="-4" StrokeThickness="2" SnapsToDevicePixels="True">
+            <Rectangle.Stroke><SolidColorBrush Color="{StaticResource ElkwFocusOnColorColor}"/></Rectangle.Stroke>
+          </Rectangle>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- Innenliegend (z. B. Zeilen, Reiter, Listeneinträge, die sonst abgeschnitten würden) -->
+  <Style x:Key="ElkwFocusInset">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="1" Stroke="{StaticResource ElkwTextBrush}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===== Text ===== -->
+  <Style x:Key="ElkwText" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource ElkwFont}"/>
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSize}"/>
+    <Setter Property="Foreground" Value="{StaticResource ElkwTextBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="LineHeight" Value="24"/>
+  </Style>
+  <Style x:Key="ElkwSmall" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSizeSmall}"/>
+    <Setter Property="LineHeight" Value="19.5"/>
+  </Style>
+  <!-- H1: bekommt nach Ansichtswechsel den Fokus (tabindex=-1), ohne sichtbaren Rahmen -->
+  <Style x:Key="ElkwH1" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSizeH1}"/>
+    <Setter Property="LineHeight" Value="32"/>
+    <Setter Property="FontWeight" Value="{DynamicResource ElkwH1Weight}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="KeyboardNavigation.IsTabStop" Value="False"/>
+  </Style>
+  <Style x:Key="ElkwH2" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSizeH2}"/>
+    <Setter Property="LineHeight" Value="28"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style x:Key="ElkwH3" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSizeH3}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style x:Key="ElkwH4" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <!-- Dachzeile: Versalien, 0,06em gesperrt, klein -->
+  <Style x:Key="ElkwKicker" TargetType="TextBlock" BasedOn="{StaticResource ElkwSmall}">
+    <Setter Property="Typography.Capitals" Value="Normal"/>
+    <Setter Property="Margin" Value="0,0,0,4"/>
+  </Style>
+  <!-- Feld: Label klein darüber, Hinweis/Fehler klein darunter -->
+  <Style x:Key="ElkwLabel" TargetType="Label">
+    <Setter Property="FontFamily" Value="{StaticResource ElkwFont}"/>
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSizeSmall}"/>
+    <Setter Property="Foreground" Value="{StaticResource ElkwTextBrush}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Margin" Value="0,0,0,4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Label">
+          <ContentPresenter RecognizesAccessKey="True"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="ElkwHint" TargetType="TextBlock" BasedOn="{StaticResource ElkwSmall}">
+    <Setter Property="Margin" Value="0,4,0,0"/>
+  </Style>
+  <Style x:Key="ElkwFieldError" TargetType="TextBlock" BasedOn="{StaticResource ElkwSmall}">
+    <Setter Property="Margin" Value="0,4,0,0"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
+  <!-- ===== Buttons: Pfeil = führt weiter; Tag="NoArrow" = Aktion an Ort und Stelle ===== -->
+  <Style x:Key="ElkwButton" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource ElkwFont}"/>
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElkwOnActionBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource ElkwActionBrush}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="{StaticResource ElkwButtonPadding}"/>
+    <Setter Property="MinHeight" Value="{StaticResource ElkwControlHeight}"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="SnapsToDevicePixels" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource ElkwFocus}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ElkwRadiusButton}"
+                  Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <DockPanel LastChildFill="True">
+              <Path x:Name="Arrow" DockPanel.Dock="Right" Margin="13,0,0,0" Width="14" Height="14" Stretch="Uniform"
+                    VerticalAlignment="Center" Fill="{TemplateBinding Foreground}" Data="{StaticResource ElkwArrowGeometry}">
+              </Path>
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Tag" Value="NoArrow"><Setter TargetName="Arrow" Property="Visibility" Value="Collapsed"/></Trigger>
+            <!-- Hover wie elk-wue.de: Pfeil rückt 0,15rem nach rechts -->
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Arrow" Property="RenderTransform"><Setter.Value><TranslateTransform X="2.4"/></Setter.Value></Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+              <Setter Property="Cursor" Value="No"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- Outline: transparent, 1 px primary, schwarze Schrift (Nebenaktion) -->
+  <Style x:Key="ElkwButtonOutline" TargetType="Button" BasedOn="{StaticResource ElkwButton}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{StaticResource ElkwTextBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElkwPrimaryBrush}"/>
+  </Style>
+  <Style x:Key="ElkwButtonContrast" TargetType="Button" BasedOn="{StaticResource ElkwButton}">
+    <Setter Property="Background" Value="{DynamicResource ElkwContrastBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElkwOnContrastBrush}"/>
+  </Style>
+  <Style x:Key="ElkwButtonLight" TargetType="Button" BasedOn="{StaticResource ElkwButton}">
+    <Setter Property="Background" Value="{DynamicResource ElkwLightBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource ElkwTextBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource ElkwTextBrush}"/>
+  </Style>
+  <!-- Text (App-Ergänzung): ohne Fläche, action, tertiäre Aktionen -->
+  <Style x:Key="ElkwButtonText" TargetType="Button" BasedOn="{StaticResource ElkwButton}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElkwActionBrush}"/>
+    <Setter Property="Padding" Value="0,5,0,5"/>
+  </Style>
+  <!-- Sprunglink in der Fehlerübersicht: Linkstil (action, 1 px Linie unten) -->
+  <Style x:Key="ElkwLinkButton" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource ElkwFont}"/>
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElkwActionBrush}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource ElkwFocus}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Line" BorderBrush="{TemplateBinding Foreground}" BorderThickness="0,0,0,1" Background="Transparent">
+            <ContentPresenter RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Navigationsleiste (primary) mit Bereichen als Umschalter: weiß, aktiver Punkt mit 1-px-Unterstrich -->
+  <Style x:Key="ElkwNavItem" TargetType="RadioButton">
+    <Setter Property="FontFamily" Value="{StaticResource ElkwFont}"/>
+    <Setter Property="FontSize" Value="{StaticResource ElkwFontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElkwOnPrimaryBrush}"/>
+    <Setter Property="Margin" Value="0,0,32,0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource ElkwFocusOnColor}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border Background="Transparent" Padding="0,12,0,12">
+            <Border x:Name="Underline" BorderThickness="0,0,0,1" BorderBrush="Transparent">
+              <ContentPresenter RecognizesAccessKey="True"/>
+            </Border>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Underline" Property="BorderBrush" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===== Flächen ===== -->
+  <!-- Navigationsleiste der Anwendung (unter der weißen App-Leiste) -->
+  <Style x:Key="ElkwHeaderBar" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource ElkwPrimaryBrush}"/>
+    <Setter Property="Padding" Value="24,0"/>
+  </Style>
+  <!-- Weiße App-Leiste mit Logo, 1-px-Linie unten -->
+  <Style x:Key="ElkwAppBar" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource ElkwWhiteBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElkwBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    <Setter Property="Padding" Value="24,8"/>
+  </Style>
+  <!-- Infobox: 1 px primary, weiß, kein Schatten -->
+  <Style x:Key="ElkwInfobox" TargetType="Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource ElkwPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="20"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+    <Setter Property="Background" Value="{StaticResource ElkwWhiteBrush}"/>
+  </Style>
+  <Style x:Key="ElkwInfoboxTitle" TargetType="TextBlock" BasedOn="{StaticResource ElkwH4}">
+    <Setter Property="Foreground" Value="{DynamicResource ElkwPrimaryBrush}"/>
+    <Setter Property="Margin" Value="0,0,0,12"/>
+  </Style>
+  <!-- Panel: Fläche light; Titel action -->
+  <Style x:Key="ElkwLightPanel" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource ElkwPanelBrush}"/>
+    <Setter Property="Padding" Value="20,12,20,20"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+  </Style>
+  <Style x:Key="ElkwPanelTitle" TargetType="TextBlock" BasedOn="{StaticResource ElkwH4}">
+    <Setter Property="Foreground" Value="{DynamicResource ElkwActionBrush}"/>
+    <Setter Property="Margin" Value="0,4,0,12"/>
+  </Style>
+  <!-- Dialog-Fläche (.elkw-dialog): #D8D8D8, 18 px, 1 px Kante #868686 (sonst ununterscheidbar vom Overlay), kein Schatten -->
+  <Style x:Key="ElkwDialogSurface" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource ElkwDialogBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource ElkwBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="18"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+  </Style>
+  <!-- Card: weiß, 1 px #868686 -->
+  <Style x:Key="ElkwCard" TargetType="Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource ElkwCardBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="20,16"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+    <Setter Property="Background" Value="{StaticResource ElkwWhiteBrush}"/>
+  </Style>
+  <!-- Werkzeugleiste: graue Fläche, Felder mit Label -->
+  <Style x:Key="ElkwToolbar" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource ElkwPanelBrush}"/>
+    <Setter Property="Padding" Value="16,12"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+    <Setter Property="Margin" Value="0,0,0,16"/>
+  </Style>
+  <!-- Auswahl-Werkzeugleiste (Massenaktionen): Fläche akzent-10 -->
+  <Style x:Key="ElkwToolbarSelection" TargetType="Border" BasedOn="{StaticResource ElkwToolbar}">
+    <Setter Property="Background" Value="{DynamicResource ElkwAkzent10Brush}"/>
+  </Style>
+  <!-- Leer-Zustand: neutral-10, zentriert, Satz + Aktion -->
+  <Style x:Key="ElkwEmpty" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource ElkwNeutral10Brush}"/>
+    <Setter Property="Padding" Value="16,32"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+  </Style>
+  <!-- Meldung (.elkw-alert): weiße Box, 1 px #868686, Balken links 3 mm in Statusfarbe -->
+  <Style x:Key="ElkwAlert" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource ElkwWhiteBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElkwCardBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElkwRadius}"/>
+    <Setter Property="Margin" Value="0,0,0,16"/>
+  </Style>
+  <Style x:Key="ElkwAlertTitle" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Margin" Value="0,0,0,4"/>
+  </Style>
+  <!-- Kennzahl-Zelle (.elkw-stats > div): Grau, Zahl Bold 28 px -->
+  <Style x:Key="ElkwStatCell" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource ElkwPanelBrush}"/>
+    <Setter Property="Padding" Value="16,12"/>
+  </Style>
+  <Style x:Key="ElkwStatNumber" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontSize" Value="28"/>
+    <Setter Property="LineHeight" Value="34"/>
+    <Setter Property="FontWeight" Value="{DynamicResource ElkwStatWeight}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElkwStatBrush}"/>
+  </Style>
+  <!-- Detailliste (.elkw-details): Begriff SemiBold -->
+  <Style x:Key="ElkwDetailTerm" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Margin" Value="0,0,16,6"/>
+  </Style>
+  <Style x:Key="ElkwDetailValue" TargetType="TextBlock" BasedOn="{StaticResource ElkwText}">
+    <Setter Property="Margin" Value="0,0,0,6"/>
+  </Style>
+  <!-- Trennlinie in Anwendungen: Grau #D8DBDE -->
+  <Style x:Key="ElkwDivider" TargetType="Border">
+    <Setter Property="BorderBrush" Value="{DynamicResource ElkwLightBrush}"/>
+    <Setter Property="BorderThickness" Value="0,1,0,0"/>
+  </Style>
+</ResourceDictionary>

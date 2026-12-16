@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" class="elkw elkw-print" data-farbwelt="06">
+<head>
+<meta charset="utf-8">
+<title>Flyer A5</title>
+<link rel="stylesheet" href="../elkw-fonts.css">
+<link rel="stylesheet" href="../elkw-tokens.css">
+<link rel="stylesheet" href="../elkw-print.css">
+<style>
+/* A5 hoch, 2 Seiten (Vorder-/Rückseite). Aufbau nach Moodboards #04 und #01.
+   Für Druckerei mit Beschnitt: @page size 154mm 216mm und .sheet 3 mm größer anlegen. */
+@page { size: A5; margin: 0; }
+.sheet { width: 148mm; height: 210mm; }
+
+/* ---------- Vorderseite ---------- */
+.front .photo   { position: absolute; left: 9mm; top: 9mm; width: 130mm; height: 128mm; }
+.front .date    { position: absolute; right: 9mm; top: 82mm; }
+.front .text    { position: absolute; left: 9mm; right: 30mm; top: 144mm; }
+.front .text h1 { font-size: 24pt; line-height: 1.1; margin-top: 1mm; }
+.front .logos   { position: absolute; right: 9mm; bottom: 9mm; display: flex; align-items: flex-end; gap: 6mm; }
+.front .logos .mark { width: 16mm; }        /* Bild-Marke; Schutzzone 8 mm frei halten */
+.front .logos .local { font-size: 8pt; line-height: 1.2; text-align: right; }
+.front .logos .local b { display: block; font-size: 10pt; font-weight: 600; }
+
+/* ---------- Rückseite ---------- */
+.back .quoteblock { position: absolute; left: 0; top: 14mm; width: 62mm; height: 62mm; padding: 14mm 6mm 0 8mm; }
+.back .quote .ref { font-size: 15pt; white-space: nowrap; }
+.back .portrait   { position: absolute; left: 56mm; top: 62mm; width: 26mm; height: 26mm; }
+.back .stripe     { position: absolute; left: 56mm; top: 89mm; width: 26mm; bottom: 0; background: var(--elkw-akzent-40); }
+.back .edgebar    { position: absolute; right: 0; top: 62mm; width: 5mm; height: 26mm; background: var(--elkw-dunkelgrau); }
+.back .copy       { position: absolute; left: 88mm; right: 10mm; top: 24mm; font-size: 8.5pt; line-height: 1.5; font-weight: 300; }
+.back .copy .who  { font-size: 10pt; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.3; margin: 3mm 0; }
+.back .info       { position: absolute; left: 8mm; width: 46mm; bottom: 14mm; font-size: 8pt; line-height: 1.5; }
+.back .sign       { position: absolute; left: 88mm; right: 10mm; bottom: 14mm; font-size: 8.5pt; line-height: 1.5; font-weight: 300; }
+</style>
+</head>
+<body>
+
+<section class="sheet front">
+  <div class="photo">Foto (randlos, keine Filter)</div>
+  <div class="date dateblock">
+    <div class="top"><div class="wd">Mo</div><div class="day">01</div><div class="mon">Monat</div></div>
+    <div class="bottom">20<br>27</div>
+  </div>
+  <div class="text">
+    <p class="kicker">Dachzeile · Reihe</p>
+    <h1>Titel der Veranstaltung</h1>
+  </div>
+  <div class="logos">
+    <div class="local"><span class="light">Absender Zeile eins</span><b>Zeile zwei</b>Zeile drei</div>
+    <img class="mark" src="../logo/elkw-bildmarke.svg" alt="Evangelische Landeskirche in Württemberg">
+  </div>
+</section>
+
+<section class="sheet back">
+  <div class="quoteblock bg-schmuck">
+    <p class="quote">Zitat oder Leitwort in Versalien<span class="ref">Quelle</span></p>
+  </div>
+  <div class="portrait photo">Foto</div>
+  <div class="stripe"></div>
+  <div class="edgebar"></div>
+  <div class="copy">
+    <p>Einleitender Satz mit Datum, Uhrzeit und Ort.</p>
+    <p class="who">Name<br>Funktion</p>
+    <p>Beschreibung in zwei bis drei kurzen Absätzen.</p>
+    <p>Abschließender Satz.</p>
+  </div>
+  <div class="info">Anmeldung bis <strong>Datum</strong><br>Ansprechperson<br>Telefon<br>E-Mail</div>
+  <div class="sign">Absender<br>Zeile zwei</div>
+</section>
+
+</body>
+</html>

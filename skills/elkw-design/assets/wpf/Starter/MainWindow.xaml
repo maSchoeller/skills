@@ -1,0 +1,41 @@
+<!-- App-Rahmen: weiße App-Leiste mit offiziellem Logo, Navigationsleiste in primary (≤ 6 Bereiche),
+     Arbeitsbereich auf ElkwGroundBrush, Dialog-Hintergrund als Fläche über allem. Bereiche aus dem Auftrag einsetzen. -->
+<Window x:Class="ElkwApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Anwendungsname" Width="1280" Height="800" MinWidth="1024" MinHeight="700"
+        Background="{StaticResource ElkwWhiteBrush}" FontFamily="{StaticResource ElkwFont}"
+        FontSize="{StaticResource ElkwFontSize}" Foreground="{StaticResource ElkwTextBrush}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Border Grid.Row="0" Style="{StaticResource ElkwAppBar}">
+      <DockPanel>
+        <Image Source="{StaticResource ElkwLogo}" Height="36" DockPanel.Dock="Left" VerticalAlignment="Center"
+               AutomationProperties.Name="Evangelische Landeskirche in Württemberg"/>
+        <Border DockPanel.Dock="Left" Margin="16,0,0,0" Padding="16,0,0,0" BorderThickness="1,0,0,0"
+                BorderBrush="{DynamicResource ElkwBorderBrush}" VerticalAlignment="Center">
+          <TextBlock FontWeight="SemiBold" Text="Anwendungsname"/>
+        </Border>
+        <TextBlock Style="{StaticResource ElkwSmall}" Text="Benutzer" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Style="{StaticResource ElkwHeaderBar}">
+      <StackPanel Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once" AutomationProperties.Name="Bereiche">
+        <RadioButton Style="{StaticResource ElkwNavItem}" GroupName="nav" Content="Bereich A" IsChecked="True"/>
+        <RadioButton Style="{StaticResource ElkwNavItem}" GroupName="nav" Content="Bereich B"/>
+      </StackPanel>
+    </Border>
+    <!-- ContentControl zeichnet keinen Background → Grundton über ein Border -->
+    <Border Grid.Row="2" Background="{DynamicResource ElkwGroundBrush}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+          <TextBlock Style="{StaticResource ElkwH1}" Text="Seitentitel"/>
+          <Border Style="{StaticResource ElkwToolbar}" Margin="0,16,0,16"><TextBlock Text="Werkzeugleiste"/></Border>
+          <Border Style="{StaticResource ElkwCard}"><TextBlock Text="Arbeitsfläche"/></Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Border x:Name="DialogOverlay" Grid.RowSpan="3" Background="{StaticResource ElkwOverlayBrush}" Visibility="Collapsed"/>
+  </Grid>
+</Window>

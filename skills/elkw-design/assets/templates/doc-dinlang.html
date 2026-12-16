@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de" class="elkw elkw-print" data-farbwelt="10">
+<head>
+<meta charset="utf-8">
+<title>Faltblatt DIN lang</title>
+<link rel="stylesheet" href="../elkw-fonts.css">
+<link rel="stylesheet" href="../elkw-tokens.css">
+<link rel="stylesheet" href="../elkw-print.css">
+<style>
+/* DIN lang, 6 Seiten Wickelfalz auf A4 quer (297 × 210 mm), 2 Druckseiten.
+   Außenseite: [5 Einklapper 97 mm | 6 Rückseite 100 mm | 1 Titel 100 mm]
+   Innenseite: [2 100 mm | 3 100 mm | 4 Einklapper 97 mm]
+   Abfallende Farbflächen bis an den Rand; Satzspiegel je Spalte 8 mm Rand. */
+@page { size: 297mm 210mm; margin: 0; }
+.sheet { width: 297mm; height: 210mm; display: grid; }
+.outside { grid-template-columns: 97mm 100mm 100mm; }
+.inside  { grid-template-columns: 100mm 100mm 97mm; }
+.panel { position: relative; padding: 10mm 8mm; overflow: hidden; }
+.panel h2 { margin-top: 0; }
+
+/* Titel (Seite 1) */
+.p1 .photo { position: absolute; left: 0; right: 0; top: 0; height: 112mm; }
+.p1 .mark  { position: absolute; left: 8mm; top: 104mm; width: 16mm; }   /* Bild-Marke über der Bildkante (Moodboards) */
+.p1 .text  { position: absolute; left: 8mm; right: 8mm; top: 128mm; }
+.p1 h1 { font-size: 22pt; line-height: 1.12; margin-top: 1mm; }
+.p1 .sub { margin-top: 3mm; font-weight: 300; font-size: 11pt; line-height: 1.35; }
+.p1 .local { position: absolute; left: 8mm; bottom: 9mm; font-size: 8pt; line-height: 1.25; }
+.p1 .local b { display: block; font-weight: 600; font-size: 10pt; }
+
+/* Rückseite (Seite 6): Kontakt */
+.p6 { display: flex; flex-direction: column; justify-content: flex-end; }
+.p6 .logo { width: 62mm; margin-top: 8mm; }
+
+/* Einklapper außen (Seite 5): Schmuckfarben-Fläche mit Zitat */
+.p5 { display: flex; align-items: center; }
+
+/* Innen */
+.p2 .bar { left: 0; top: 10mm; width: 3mm; height: 22mm; background: var(--p-schmuck); }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; padding: 2.4mm 0; border-bottom: 0.5pt solid #868686; break-inside: avoid; }
+.list .d { font-weight: 600; line-height: 1.25; }
+.list .d span { display: block; font-weight: 300; }
+.p3 .photo { height: 62mm; margin: -10mm -8mm 6mm; }
+.p4 .dateblock { margin-bottom: 6mm; }
+</style>
+</head>
+<body>
+
+<!-- Außenseite -->
+<section class="sheet outside">
+  <div class="panel p5 bg-schmuck">
+    <p class="quote">Zitat oder Leitwort<span class="ref">Quelle</span></p>
+  </div>
+  <div class="panel p6">
+    <h3>Kontakt</h3>
+    <p class="small">Absender<br>Straße 1 · PLZ Ort<br>Telefon<br>E-Mail</p>
+    <p class="small">Öffnungs- oder Sprechzeiten</p>
+    <img class="logo" src="../logo/elkw-bild-wort-marke.svg" alt="Evangelische Landeskirche in Württemberg">
+  </div>
+  <div class="panel p1">
+    <div class="photo">Titelfoto</div>
+    <img class="mark" src="../logo/elkw-bildmarke.svg" alt="">
+    <div class="text">
+      <p class="kicker">Dachzeile · Zeitraum</p>
+      <h1>Titel des Faltblatts</h1>
+      <p class="sub">Untertitel in einer Zeile</p>
+    </div>
+    <div class="local"><span class="light">Absender Zeile eins</span><b>Zeile zwei</b></div>
+  </div>
+</section>
+
+<!-- Innenseite -->
+<section class="sheet inside">
+  <div class="panel p2">
+    <span class="bar"></span>
+    <h2>Liste</h2>
+    <ul class="list small">
+      <li><div class="d">Datum<span>Uhrzeit</span></div><div>Eintrag mit kurzer Beschreibung</div></li>
+      <li><div class="d">Datum<span>Uhrzeit</span></div><div>Eintrag mit kurzer Beschreibung</div></li>
+      <li><div class="d">Datum<span>Uhrzeit</span></div><div>Eintrag mit kurzer Beschreibung</div></li>
+      <li><div class="d">Datum<span>Uhrzeit</span></div><div>Eintrag mit kurzer Beschreibung</div></li>
+    </ul>
+  </div>
+  <div class="panel p3">
+    <div class="photo">Foto</div>
+    <h2>Abschnitt</h2>
+    <p class="small">Text des Abschnitts in zwei bis drei Sätzen.</p>
+    <h3>Unterpunkt</h3>
+    <p class="small">Text zum Unterpunkt.</p>
+  </div>
+  <div class="panel p4 bg-light">
+    <div class="dateblock">
+      <div class="top"><div class="wd">So</div><div class="day">01</div><div class="mon">Monat</div></div>
+      <div class="bottom">20<br>27</div>
+    </div>
+    <h3>Hervorgehobener Termin</h3>
+    <p class="small">Beschreibung des Termins.</p>
+  </div>
+</section>
+
+</body>
+</html>

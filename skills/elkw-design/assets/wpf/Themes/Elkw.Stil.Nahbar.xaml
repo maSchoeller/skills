@@ -1,0 +1,26 @@
+<!-- Stil „nahbar“: warmer Grundton aus der Farbwelt, weiße Flächen darauf, Rundungen 12/6/8,
+     große Überschriften und Kennzahlen in Light. Statt Elkw.Stil.Klassisch.xaml NACH Base und Controls mergen.
+     Wichtig: Den Arbeitsbereich in ein Border mit Background="{DynamicResource ElkwGroundBrush}" legen –
+     ContentControl/ContentPresenter zeichnen ihren Background nicht. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <CornerRadius x:Key="ElkwRadius">12</CornerRadius>
+  <CornerRadius x:Key="ElkwRadiusButton">6</CornerRadius>
+  <CornerRadius x:Key="ElkwRadiusInput">8</CornerRadius>
+
+  <SolidColorBrush x:Key="ElkwGroundBrush"      Color="{DynamicResource ElkwAkzent10Color}"/>  <!-- Arbeitsbereich -->
+  <SolidColorBrush x:Key="ElkwPanelBrush"       Color="#FFFFFF"/>                              <!-- weiße Flächen auf dem Grundton -->
+  <SolidColorBrush x:Key="ElkwCardBorderBrush"  Color="Transparent"/>
+  <SolidColorBrush x:Key="ElkwLightBrush"       Color="{DynamicResource ElkwAkzent20Color}"/>  <!-- Reiter-Streifen, Auswahl -->
+  <SolidColorBrush x:Key="ElkwNeutral10Brush"   Color="{DynamicResource ElkwAkzent10Color}"/>  <!-- Hover -->
+  <SolidColorBrush x:Key="ElkwBorderBrush"      Color="{DynamicResource ElkwAkzent40Color}"/>  <!-- Popups, Trenner -->
+  <SolidColorBrush x:Key="ElkwTableBorderBrush" Color="{DynamicResource ElkwAkzent20Color}"/>
+  <SolidColorBrush x:Key="ElkwTableHeadBrush"   Color="#FFFFFF"/>                              <!-- Tabellenkopf weiß -->
+  <SolidColorBrush x:Key="ElkwAccordionBorderBrush" Color="{DynamicResource ElkwAkzent40Color}"/>
+  <SolidColorBrush x:Key="ElkwStatBrush"        Color="{DynamicResource ElkwActionColor}"/>
+  <FontWeight x:Key="ElkwH1Weight">Light</FontWeight>
+  <DataGridGridLinesVisibility x:Key="ElkwGridLines">Horizontal</DataGridGridLinesVisibility>
+  <Thickness x:Key="ElkwTableOuterBorder">0</Thickness>
+  <Thickness x:Key="ElkwTableHeadBorder">0,0,0,1</Thickness>
+  <FontWeight x:Key="ElkwStatWeight">Light</FontWeight>
+</ResourceDictionary>

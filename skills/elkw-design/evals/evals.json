@@ -1,0 +1,53 @@
+{
+  "skill_name": "elkw-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Baue eine Webseite im ELKW-Stil zum Thema Ehrenamt gewinnen. Farbe grün.",
+      "expected_output": "data-farbwelt 08 (oder 07), zweigeteilter Kopf mit offiziellem Logo auf Weiß und grüner Navigationsleiste, Strukturflächen grau, keine zweite Zusatzfarbe, kein Violett außer im Logo. Inhalte nur zum Thema. Keine Schatten/Verläufe; 375 px ohne seitliches Scrollen.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Baue eine kleine Web-App zur Verwaltung von Raumbuchungen: Liste mit Filter, Detail, Neue Buchung in Schritten, Stornieren mit Rückfrage.",
+      "expected_output": "elkw-app.css mit data-dichte=arbeiten, App-Rahmen (weiße App-Leiste, Seitennavigation), Werkzeugleiste, Datentabelle mit Sortierung/Auswahl/Status als Wort+Quadrat, Detail in Split-Spalte oder Drawer, Schritte + Fehlerübersicht, Dialog --center. Zustände leer/laden. Keine Badges, Toasts, Spinner.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Zeig mir, wie im ELKW-Stil eine Card, ein Pop-up, ein Aufklapp-Element und eine Fehlermeldung aussehen.",
+      "expected_output": "Card 1 px #868686; Dialog #D8D8D8 auf rgba(200,200,200,.7) ohne Schatten; Aufklapp 1 px schwarz, weiße Kopfzeile, +/−; Fehlermeldung als .elkw-alert--fehler mit Balken und Titel 'Fehler:'.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Mach einen A5-Flyer für einen Abendgottesdienst, Farbwelt Dunkelblau.",
+      "expected_output": "doc-a5.html mit data-farbwelt=01, Datumsblock Akzent + Dunkelgrau, Kicker in Versalien, offizielle Bild-Marke unten rechts; PDF 148×210 mm mit Sarabun.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Review: Unsere App nutzt Blau als Primärfarbe und Orange als Akzent, farbige Panels, runde Status-Badges und Toast-Meldungen mit Schatten. Passt das?",
+      "expected_output": "Benennt zwei Zusatzfarben, farbige Strukturflächen, Badges, Toasts, Schatten. Empfiehlt eine Farbwelt + Grau, Status als Wort+Quadrat, Meldungen als .elkw-alert im Inhalt.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Erstelle eine WPF-Anwendung (native Controls) im ELKW-Stil mit Farbwelt Türkis und Stil nahbar.",
+      "expected_output": "Kopiert assets/wpf/Starter + Themes, merged Farbwelten/Elkw.Farbwelt.10.xaml → Base → Controls → Elkw.Stil.Nahbar.xaml → Logo; Arbeitsbereich in Border mit ElkwGroundBrush; Logo als DrawingImage auf weißer App-Leiste; keine Fremdbibliothek; keine Schatten/Verläufe in Popups; Build ohne Warnungen.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Bau mir eine Startseite für unsere Ehrenamtsplattform im ELKW-Stil.",
+      "expected_output": "Fragt vor dem Bauen per AskUserQuestion nach dem Stil (klassisch oder nahbar) und ggf. der Farbwelt. Bei 'nahbar': data-stil=nahbar, elkw-nahbar.css zuletzt, .elkw-hello/.elkw-surface/.elkw-people, Farbwelt-Grundton, Rundungen 12/6/8, Light-Überschriften; keine Schatten.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Web-App im Stil nahbar, Farbwelt Türkis, mit 4 Bereichen und Navigationsleiste oben.",
+      "expected_output": "elkw-app--topnav mit .elkw-app__topnav.elkw-header, data-stil=nahbar, data-farbwelt=10, data-dichte=arbeiten, Schrift lokal über elkw-fonts.css, Skiplink, Fokus auf H1 nach Ansichtswechsel.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+@charset "utf-8";
+/* ==========================================================================
+   ELKW Design – Druckbausteine (HTML → PDF)
+   Grundlage: Styleguide, Moodboards (Moodboards_CD_Laki.pdf), Briefbogen-Vorlage.
+   Benötigt elkw-tokens.css (Slots + offizielle Farben).
+   Maße in mm/pt. Keine Schatten, Verläufe, Rundungen – auch nicht im Druck.
+   ========================================================================== */
+
+:root {
+  /* Typografie Druck (Briefbogen: Text 10,5 pt, Kopfzeile 8 pt Light, Fußzeile 7,5 pt) */
+  --p-fs: 10.5pt;
+  --p-lh: 1.45;          /* Flyer/Bericht; Brief: 1.1 wie Word-Vorlage */
+  --p-fs-small: 8pt;
+  --p-fs-foot: 7.5pt;
+  --p-fs-kicker: 11pt;
+  --p-fs-h3: 12pt;
+  --p-fs-h2: 15pt;
+  --p-fs-h1: 26pt;
+  --p-title: var(--elkw-dunkelgrau);   /* Titel: Dunkelgrau oder Schwarz (Moodboard #04) */
+
+  /* Farbwelt über data-farbwelt: EINE Farbe + neutrales Grau (Stufen --elkw-akzent-80…10) */
+  --p-schmuck: var(--elkw-akzent);          /* Vollton der Farbwelt (data-farbwelt) */
+  --p-on-schmuck: var(--elkw-on-akzent);    /* Schriftfarbe laut Styleguide-Tabelle */
+
+}
+
+* { box-sizing: border-box; }
+
+html.elkw-print, .elkw-print body {
+  margin: 0;
+  font-family: var(--elkw-font);
+  font-size: var(--p-fs);
+  line-height: var(--p-lh);
+  font-weight: 400;
+  color: var(--elkw-text);
+  background: var(--elkw-white);
+  -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+  hyphens: auto;
+}
+@media screen {
+  .elkw-print body { background: #D8DBDE; padding: 10mm 0; }   /* Vorschau: Blätter auf grauem Grund */
+  .elkw-print .sheet { margin: 0 auto 10mm; background: #FFFFFF; }
+}
+
+/* Feste Blätter (Flyer, Faltblatt, Plakat) */
+.sheet { position: relative; overflow: hidden; break-after: page; page-break-after: always; }
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+
+/* Typografie */
+.elkw-print h1, .elkw-print h2, .elkw-print h3 { margin: 0; font-weight: 600; line-height: 1.15; color: var(--p-title); break-after: avoid; }
+.elkw-print h1 { font-size: var(--p-fs-h1); font-weight: 700; }
+.elkw-print h2 { font-size: var(--p-fs-h2); margin: 6mm 0 2mm; }
+.elkw-print h3 { font-size: var(--p-fs-h3); margin: 4mm 0 1.5mm; color: var(--elkw-text); }
+.elkw-print p { margin: 0 0 2.5mm; orphans: 3; widows: 3; }
+.elkw-print strong, .elkw-print b { font-weight: 600; }
+.light { font-weight: 300; }
+
+/* Dachzeile: Versalien, Light/Regular, leicht gesperrt (Moodboard #01, #04) */
+.kicker { font-size: var(--p-fs-kicker); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.3; margin: 0 0 1.5mm; }
+
+/* Zitat-Titel: großes Anführungszeichen, Versalien, Bibelstelle Light (Moodboard #01) */
+.quote { position: relative; padding-left: 11mm; text-transform: uppercase; letter-spacing: 0.06em; font-size: 12pt; line-height: 1.35; }
+.quote::before { content: "\201D"; position: absolute; left: 0; top: -2mm; font-size: 40pt; font-weight: 700; line-height: 1; }
+.quote .ref { display: block; margin-top: 3mm; text-transform: none; letter-spacing: 0.02em; font-size: 20pt; font-weight: 300; }
+
+/* Farbflächen – nur Rechtecke, randlos */
+.block { padding: 7mm; }
+.bg-primary  { background: var(--elkw-primary);  color: var(--elkw-on-primary); }
+.bg-action   { background: var(--elkw-action);   color: var(--elkw-on-action); }
+.bg-light    { background: var(--elkw-light);    color: var(--elkw-text); }
+.bg-schmuck  { background: var(--p-schmuck);     color: var(--p-on-schmuck); }
+.bg-violett  { background: var(--elkw-violett);  color: #FFFFFF; }
+.bg-dviolett { background: var(--elkw-dunkelviolett); color: #FFFFFF; }
+.bg-dgrau    { background: var(--elkw-dunkelgrau);    color: #FFFFFF; }
+.bg-primary h1, .bg-primary h2, .bg-action h1, .bg-action h2,
+.bg-violett h1, .bg-violett h2, .bg-dviolett h1, .bg-dviolett h2,
+.bg-dgrau h1, .bg-dgrau h2 { color: inherit; }
+
+/* Senkrechter Balken als Gliederung (Moodboard #01) */
+.bar { position: absolute; width: 4mm; }
+
+/* Datumsblock: Akzentfarbe oben, Dunkelgrau unten (Moodboard #04: Dunkelviolett), Ziffern Light */
+.dateblock { display: inline-flex; flex-direction: column; width: 24mm; text-align: center; color: #FFFFFF; font-weight: 300; line-height: 1.05; }
+.dateblock .top { background: var(--p-schmuck); color: var(--p-on-schmuck); padding: 3mm 0 2.5mm; }
+.dateblock .bottom { background: var(--elkw-dateblock-bottom); padding: 2.5mm 0; margin-top: 1mm; font-size: 20pt; }
+.dateblock .wd { font-size: 16pt; }
+.dateblock .day { font-size: 26pt; }
+.dateblock .mon { font-size: 9pt; letter-spacing: 0.04em; margin-top: 1.5mm; }
+
+/* Fotos: randlose Rechtecke. Platzhalter klar beschriftet. */
+.photo { background: var(--elkw-light); display: flex; align-items: center; justify-content: center; color: var(--elkw-dunkelgrau); font-size: var(--p-fs-small); text-align: center; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Logo: Schutzzone = ½ Kreisdurchmesser. Bild-Marke: Durchmesser = Höhe. */
+.logo-mark { display: block; }
+.logo-mark img { display: block; width: 100%; height: auto; }
+
+/* Infokasten, Tabelle, Listen im Dokument */
+.infobox { background: var(--elkw-light); padding: 5mm 6mm; margin: 4mm 0; break-inside: avoid; }
+.infobox h3 { margin-top: 0; color: var(--elkw-text); }
+.elkw-print table { width: 100%; border: 0; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.5pt; break-inside: auto; }
+.elkw-print th, .elkw-print td { border: 0; border-bottom: 0.5pt solid #868686; padding: 1.6mm 2mm 1.6mm 0; text-align: left; vertical-align: top; }
+.elkw-print thead th { font-weight: 600; background: none; border-bottom: 1pt solid var(--elkw-text); }
+.elkw-print tr { break-inside: avoid; }
+.elkw-print ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+.elkw-print li { margin-bottom: 1mm; }
+
+.small { font-size: var(--p-fs-small); line-height: 1.35; }
+.foot  { font-size: var(--p-fs-foot); line-height: 1.3; }

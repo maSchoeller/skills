@@ -1,0 +1,29 @@
+<!-- Farbwelt 06 Gelbgrün (hell) - generiert von scripts/make-farbwelt.py (Schalter write-wpf).
+     Wechsel zur Laufzeit: dieses Dictionary in Application.Resources.MergedDictionaries[0] ersetzen. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Color x:Key="ElkwPrimaryColor">#474F60</Color>
+  <Color x:Key="ElkwActionColor">#474F60</Color>
+  <Color x:Key="ElkwAkzentColor">#C9D229</Color>
+  <Color x:Key="ElkwAkzent80Color">#D4DB54</Color>
+  <Color x:Key="ElkwAkzent60Color">#DFE47F</Color>
+  <Color x:Key="ElkwAkzent40Color">#E9EDA9</Color>
+  <Color x:Key="ElkwAkzent20Color">#F4F6D4</Color>
+  <Color x:Key="ElkwAkzent10Color">#FAFAEA</Color>
+  <Color x:Key="ElkwContrastColor">#DFE47F</Color>
+  <Color x:Key="ElkwBandTitleColor">#474F60</Color>
+  <Color x:Key="ElkwOnPrimaryColor">#FFFFFF</Color>
+  <Color x:Key="ElkwOnActionColor">#FFFFFF</Color>
+  <Color x:Key="ElkwOnAkzentColor">#000000</Color>
+  <Color x:Key="ElkwOnContrastColor">#000000</Color>
+
+  <!-- Fest in jeder Farbwelt -->
+  <Color x:Key="ElkwLightColor">#D8DBDE</Color>
+  <Color x:Key="ElkwNeutral10Color">#EDEDEF</Color>
+  <Color x:Key="ElkwNeutral40Color">#B5B9BF</Color>
+  <Color x:Key="ElkwNeutral60Color">#9195A0</Color>
+  <Color x:Key="ElkwDarkColor">#474F60</Color>
+  <Color x:Key="ElkwStatusFehlerColor">#B61231</Color>
+  <Color x:Key="ElkwStatusWarnungColor">#DC9018</Color>
+  <Color x:Key="ElkwStatusErfolgColor">#518471</Color>
+</ResourceDictionary>

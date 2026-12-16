@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de" class="elkw elkw-print" data-farbwelt="09">
+<head>
+<meta charset="utf-8">
+<title>Dokument A4</title>
+<link rel="stylesheet" href="../elkw-fonts.css">
+<link rel="stylesheet" href="../elkw-tokens.css">
+<link rel="stylesheet" href="../elkw-print.css">
+<style>
+/* A4 hoch, fließender Text über mehrere Seiten.
+   Satzspiegel aus der Briefbogen-Vorlage: links 25, rechts 20, unten 25 mm; Seite 1 oben 48 mm. */
+@page {
+  size: A4;
+  margin: 25mm 20mm 25mm 25mm;
+  @bottom-left  { content: "Absender · Straße 1 · PLZ Ort"; font-family: Sarabun, sans-serif; font-size: 7.5pt; color: #474F60; vertical-align: top; padding-top: 6mm; }
+  @bottom-right { content: "Seite " counter(page) " von " counter(pages); font-family: Sarabun, sans-serif; font-size: 7.5pt; color: #474F60; vertical-align: top; padding-top: 6mm; }
+}
+@page :first { margin-top: 16mm; }  /* Kopf wie Briefbogen: Logo-Oberkante bei 16 mm */
+
+@media screen {
+  .elkw-print body { padding: 10mm; }
+  main { width: 210mm; margin: 0 auto; background: #FFFFFF; padding: 16mm 20mm 25mm 25mm; }
+}
+
+/* Farbwelt über data-farbwelt am <html> (hier 09 Blaugrün) */
+
+/* Kopf Seite 1 nach Briefbogen-Vorlage (Maße ab Blattkante):
+   Logo links x 23 mm, y 16 mm, 65,5 × 15 mm · Balken 2,5 × 15 mm bei x 141,5 mm · Absender ab x 147 mm.
+   Text beginnt bei y 48 mm → Kopfhöhe 32 mm. */
+.head { position: relative; height: 32mm; }
+.head .logo { position: absolute; left: -2mm; top: 0; height: 15mm; width: auto; }
+.head .bar { left: 116.5mm; top: 0; width: 2.5mm; height: 15mm; background: var(--p-schmuck); }
+.head .sender { position: absolute; left: 122mm; top: 0; width: 58mm; font-size: 9pt; line-height: 1.25; }
+.head .sender b { display: block; font-weight: 600; }
+.head .sender span { font-weight: 300; }
+
+.title-area { position: relative; padding-left: 0; margin: 0 0 8mm; }
+.title-area h1 { margin: 1mm 0 3mm; }
+.lead { font-size: 12pt; line-height: 1.4; font-weight: 300; max-width: 150mm; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img class="logo" src="../logo/elkw-bild-wort-marke.svg" alt="Evangelische Landeskirche in Württemberg">
+    <span class="bar"></span>
+    <p class="sender"><span>Absender Zeile eins</span><b>Absender Zeile zwei</b></p>
+  </div>
+
+  <div class="title-area">
+    <p class="kicker">Dokumentart · Datum</p>
+    <h1>Titel des Dokuments</h1>
+    <p class="lead">Einleitung in einem oder zwei Sätzen: worum es geht und für wen das Dokument gedacht ist.</p>
+  </div>
+
+  <h2>Zwischenüberschrift</h2>
+  <p>Fließtext in Sarabun 10,5&nbsp;pt. Absätze sind kurz und beginnen mit dem Wichtigsten. Hervorhebungen in <strong>SemiBold</strong>, keine Unterstreichungen.</p>
+  <p>Zweiter Absatz. Der Satzspiegel folgt der Briefbogen-Vorlage: links 25&nbsp;mm, rechts 20&nbsp;mm, unten 25&nbsp;mm.</p>
+
+  <div class="infobox">
+    <h3>Hinweis oder Frist</h3>
+    <p>Infokasten auf heller Fläche für Fristen, Ansprechpartner oder das Wichtigste auf einen Blick.</p>
+  </div>
+
+  <h2>Tabelle</h2>
+  <table>
+    <thead><tr><th>Spalte A</th><th>Spalte B</th><th>Spalte C</th><th>Spalte D</th></tr></thead>
+    <tbody>
+      <tr><td>Wert</td><td>Wert</td><td>Wert</td><td>Wert</td></tr>
+      <tr><td>Wert</td><td>Wert</td><td>Wert</td><td>Wert</td></tr>
+      <tr><td>Wert</td><td>Wert</td><td>Wert</td><td>Wert</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Zwischenüberschrift</h2>
+  <h3>Unterpunkt</h3>
+  <p>Text zum Unterpunkt.</p>
+  <h3>Unterpunkt</h3>
+  <p>Text zum Unterpunkt.</p>
+  <ul>
+    <li>Aufzählungspunkt eins</li>
+    <li>Aufzählungspunkt zwei</li>
+  </ul>
+
+  <h2>Kontakt</h2>
+  <p>Absender · Straße 1 · PLZ Ort<br>Telefon · E-Mail</p>
+</main>
+</body>
+</html>

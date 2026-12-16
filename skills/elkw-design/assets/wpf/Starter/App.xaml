@@ -1,0 +1,19 @@
+<!-- ELKW-Starter: Merge-Reihenfolge ist wichtig.
+     [0] Farbwelt (austauschbar zur Laufzeit) → Base → Controls → Stil (Klassisch ODER Nahbar) → Logo.
+     Namespace ElkwApp und Projektname anpassen. -->
+<Application x:Class="ElkwApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/Farbwelten/Elkw.Farbwelt.01.xaml"/>
+        <ResourceDictionary Source="Themes/Elkw.Base.xaml"/>
+        <ResourceDictionary Source="Themes/Elkw.Controls.xaml"/>
+        <ResourceDictionary Source="Themes/Elkw.Stil.Klassisch.xaml"/>
+        <ResourceDictionary Source="Themes/Elkw.Logo.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
