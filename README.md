@@ -11,6 +11,7 @@ Claude Code, Codex, GitHub Copilot CLI, Cursor und ~70 weiteren Agents.
 | [`elkw-app-ui`](skills/elkw-app-ui) | ELKW-Designsystem für Kirchenverwaltungs-Apps (Web + WPF) |
 | [`personal-ui-brand`](skills/personal-ui-brand) | Persönliches UI-Brand-System für Web-Apps, SaaS, Marketing |
 | [`ux-interface-design`](skills/ux-interface-design) | UX-Heuristiken für Desktop- und Web-Interfaces |
+| [`repo-conventions`](skills/repo-conventions) | Verbindliche Regeln für Speicherort, Namenskonvention (`kebab-case`) und Setup neuer Git-/GitHub-Repos |
 
 `archive/` enthält Altlasten (z. B. das alte VS-Code-Insiders-Prompt-File), die
 nicht mehr aktiv genutzt werden, aber nicht verloren gehen sollen.
