@@ -11,7 +11,6 @@ Claude Code, Codex, GitHub Copilot CLI, Cursor und ~70 weiteren Agents.
 | [`elkw-design`](skills/elkw-design) | ELKW Corporate Design Komponentenbibliothek (Web, Apps, WPF, Druck – klassisch & nahbar) |
 | [`churchtools`](skills/churchtools) | Zugriff auf die ChurchTools-REST-API der Ev. Verbundkirchengemeinde Dornstetten |
 | [`personal-ui-brand`](skills/personal-ui-brand) | Persönliches UI-Brand-System für Web-Apps, SaaS, Marketing |
-| [`ux-interface-design`](skills/ux-interface-design) | UX-Heuristiken für Desktop- und Web-Interfaces |
 | [`repo-conventions`](skills/repo-conventions) | Verbindliche Regeln für Speicherort, Namenskonvention (`kebab-case`) und Setup neuer Git-/GitHub-Repos |
 | [`self-installed-ops`](skills/self-installed-ops) | Verbindliche Ablage- & Betriebsregeln für selbst installierte Apps, lokale MCP-Server, Skills & zentrale Harness-Configs |
 
